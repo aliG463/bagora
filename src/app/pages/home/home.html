@@ -1,0 +1,124 @@
+<section class="hero">
+  <div class="hero__inner page-shell">
+    <div class="hero__copy">
+      <span class="eyebrow">La belle allure, au quotidien</span>
+      <h1>Un sac pour<br>chaque <em>histoire.</em></h1>
+      <p>Des pièces choisies pour leur style, leur simplicité et toutes les aventures qu’elles vous réservent.</p>
+      <div class="hero__actions">
+        <a class="button" routerLink="/boutique">Explorer la collection <span aria-hidden="true">→</span></a>
+        <a class="hero__secondary" [routerLink]="['/boutique']" [queryParams]="{ categorie: 'Voyage' }">Préparer une escapade</a>
+      </div>
+      <div class="hero__note">
+        <span class="hero__stars" aria-label="Note moyenne : 4,9 sur 5">★★★★★</span>
+        <span>Des compagnons déjà adoptés par nos clients</span>
+      </div>
+    </div>
+    <div class="hero__visual">
+      <img
+        ngSrc="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1200&h=1263&q=90"
+        alt="Sac à main élégant dans une teinte naturelle"
+        width="760"
+        height="800"
+        priority
+        sizes="(max-width: 760px) 90vw, 48vw"
+      >
+      <div class="hero__seal" aria-label="Sélectionné avec soin">
+        <span>CHOISI</span>
+        <span>AVEC SOIN</span>
+        <span aria-hidden="true">✳</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="category-section page-shell" aria-labelledby="categories-title">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">Trouvez votre essentiel</span>
+      <h2 id="categories-title">Pensé pour votre rythme</h2>
+    </div>
+    <a class="text-link" routerLink="/boutique">Voir toute la boutique <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="category-grid">
+    <a class="category-card" [routerLink]="['/boutique']" [queryParams]="{ categorie: 'Sacs à main' }">
+      <img
+        ngSrc="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&h=889&q=85"
+        alt=""
+        width="520"
+        height="578"
+        sizes="(max-width: 640px) 90vw, 30vw"
+      >
+      <span class="category-card__label"><span>Sacs à main</span><span aria-hidden="true">↗</span></span>
+    </a>
+    <a class="category-card" [routerLink]="['/boutique']" [queryParams]="{ categorie: 'Sacs à dos' }">
+      <img
+        ngSrc="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&h=889&q=85"
+        alt=""
+        width="520"
+        height="578"
+        sizes="(max-width: 640px) 90vw, 30vw"
+      >
+      <span class="category-card__label"><span>Sacs à dos</span><span aria-hidden="true">↗</span></span>
+    </a>
+    <a class="category-card" [routerLink]="['/boutique']" [queryParams]="{ categorie: 'Voyage' }">
+      <img
+        ngSrc="https://images.unsplash.com/photo-1473186505569-9c61870c11f9?auto=format&fit=crop&w=800&h=889&q=85"
+        alt=""
+        width="520"
+        height="578"
+        sizes="(max-width: 640px) 90vw, 30vw"
+      >
+      <span class="category-card__label"><span>Sacs de voyage</span><span aria-hidden="true">↗</span></span>
+    </a>
+  </div>
+</section>
+
+<section class="featured-section">
+  <div class="page-shell">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">Nos favoris du moment</span>
+        <h2>Les incontournables</h2>
+      </div>
+      <a class="text-link" routerLink="/boutique">Découvrir toute la collection <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="product-grid">
+      @for (product of featuredProducts; track product.id) {
+        <app-product-card [product]="product" />
+      }
+    </div>
+  </div>
+</section>
+
+<section class="values-section page-shell" aria-label="Les engagements Bagora">
+  <div class="value-item">
+    <span class="value-item__icon" aria-hidden="true">✳</span>
+    <div><h2>Choisis avec soin</h2><p>Des modèles pensés pour durer et vous accompagner longtemps.</p></div>
+  </div>
+  <div class="value-item">
+    <span class="value-item__icon" aria-hidden="true">↗</span>
+    <div><h2>Livraison offerte</h2><p>À partir de 80 € d’achat, partout en France métropolitaine.</p></div>
+  </div>
+  <div class="value-item">
+    <span class="value-item__icon" aria-hidden="true">♡</span>
+    <div><h2>Retours faciles</h2><p>Vous avez 30 jours pour changer d’avis, tout simplement.</p></div>
+  </div>
+</section>
+
+<section class="story-section page-shell">
+  <div class="story-section__visual">
+    <img
+      ngSrc="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1000&h=800&q=85"
+      alt="Détail d’un sac conçu pour accompagner les moments du quotidien"
+      width="1000"
+      height="800"
+      sizes="(max-width: 760px) 90vw, 45vw"
+    >
+  </div>
+  <div class="story-section__copy">
+    <span class="eyebrow">L’esprit Bagora</span>
+    <h2>Moins de choix.<br><em>Plus de sens.</em></h2>
+    <p>On croit aux beaux objets qui trouvent naturellement leur place dans votre vie. Chaque sac de la collection est sélectionné pour son allure, sa praticité et ce petit quelque chose qui le rend unique.</p>
+    <a class="text-link" routerLink="/boutique">À vous de choisir <span aria-hidden="true">→</span></a>
+  </div>
+</section>

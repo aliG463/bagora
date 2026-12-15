@@ -1,0 +1,79 @@
+@if (product(); as item) {
+  <div class="page-shell detail-page">
+    <nav class="breadcrumbs" aria-label="Fil d’Ariane">
+      <a routerLink="/">Accueil</a><span aria-hidden="true">/</span>
+      <a routerLink="/boutique">Boutique</a><span aria-hidden="true">/</span>
+      <span aria-current="page">{{ item.name }}</span>
+    </nav>
+
+    <section class="product-detail">
+      <div class="product-detail__visual">
+        <img
+          [ngSrc]="item.image"
+          [alt]="item.imageAlt"
+          width="900"
+          height="1050"
+          priority
+          sizes="(max-width: 760px) 100vw, 55vw"
+        >
+        @if (item.badge) {
+          <span class="product-detail__badge">{{ item.badge }}</span>
+        }
+      </div>
+      <div class="product-detail__content">
+        <span class="eyebrow">{{ item.category }}</span>
+        <h1>{{ item.name }}</h1>
+        <div class="product-detail__rating">
+          <span [attr.aria-label]="'Note ' + item.rating + ' sur 5'">★★★★★</span>
+          <span>{{ item.rating }} · {{ item.reviewCount }} avis</span>
+        </div>
+        <p class="product-detail__price">
+          {{ item.price | currency: 'EUR' : 'symbol' : '1.0-0' : 'fr-FR' }}
+          @if (item.previousPrice) {
+            <del>{{ item.previousPrice | currency: 'EUR' : 'symbol' : '1.0-0' : 'fr-FR' }}</del>
+          }
+        </p>
+        <p class="product-detail__description">{{ item.description }}</p>
+        <p class="product-detail__color"><span>Coloris</span><strong>{{ item.color }}</strong></p>
+        <div class="product-detail__purchase">
+          <div class="quantity-control" role="group" aria-label="Quantité">
+            <button type="button" aria-label="Diminuer la quantité" [disabled]="quantity() <= 1" (click)="changeQuantity(-1)">−</button>
+            <span aria-live="polite">{{ quantity() }}</span>
+            <button type="button" aria-label="Augmenter la quantité" (click)="changeQuantity(1)">+</button>
+          </div>
+          <button class="button product-detail__add" type="button" (click)="addToCart()">
+            Ajouter au panier <span aria-hidden="true">→</span>
+          </button>
+        </div>
+        <p class="added-message" aria-live="polite">{{ addedMessage() }}</p>
+        <div class="product-detail__promises">
+          <p><span aria-hidden="true">✓</span> Livraison offerte dès 80 €</p>
+          <p><span aria-hidden="true">↺</span> Retours faciles sous 30 jours</p>
+        </div>
+        <details class="product-detail__more">
+          <summary>Détails & entretien</summary>
+          <p>Un essentiel conçu pour le quotidien. Nettoyez délicatement avec un chiffon doux et conservez votre sac à l’abri de l’humidité.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="related-products" aria-labelledby="related-title">
+      <div class="section-heading">
+        <div><span class="eyebrow">À découvrir aussi</span><h2 id="related-title">Vous aimerez peut-être</h2></div>
+        <a class="text-link" routerLink="/boutique">Voir la collection <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="related-products__grid">
+        @for (related of relatedProducts(); track related.id) {
+          <app-product-card [product]="related" />
+        }
+      </div>
+    </section>
+  </div>
+} @else {
+  <section class="not-found page-shell">
+    <span class="eyebrow">Oups, introuvable</span>
+    <h1>Ce sac a pris un autre chemin.</h1>
+    <p>Le produit demandé n’est pas disponible. Parcourez plutôt notre collection.</p>
+    <a class="button" routerLink="/boutique">Retour à la boutique</a>
+  </section>
+}

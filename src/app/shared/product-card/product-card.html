@@ -1,0 +1,41 @@
+<article class="product-card">
+  <a class="product-card__image-link" [routerLink]="['/produit', product().id]">
+    <div class="product-card__image">
+      <img
+        [ngSrc]="product().image"
+        [alt]="product().imageAlt"
+        width="640"
+        height="747"
+        sizes="(max-width: 640px) 80vw, (max-width: 1024px) 40vw, 25vw"
+      >
+      @if (product().badge) {
+        <span class="product-card__badge">{{ product().badge }}</span>
+      }
+    </div>
+  </a>
+  <div class="product-card__details">
+    <div class="product-card__meta">
+      <span>{{ product().category }}</span>
+      <span [attr.aria-label]="'Note ' + product().rating + ' sur 5'">★ {{ product().rating }}</span>
+    </div>
+    <a class="product-card__name" [routerLink]="['/produit', product().id]">
+      {{ product().name }}
+    </a>
+    <div class="product-card__bottom">
+      <p class="product-card__price">
+        <span>{{ product().price | currency: 'EUR' : 'symbol' : '1.0-0' : 'fr-FR' }}</span>
+        @if (product().previousPrice) {
+          <del>{{ product().previousPrice | currency: 'EUR' : 'symbol' : '1.0-0' : 'fr-FR' }}</del>
+        }
+      </p>
+      <button
+        class="product-card__add"
+        type="button"
+        [attr.aria-label]="'Ajouter ' + product().name + ' au panier'"
+        (click)="addToCart()"
+      >
+        <span aria-hidden="true">+</span>
+      </button>
+    </div>
+  </div>
+</article>

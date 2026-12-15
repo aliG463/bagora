@@ -1,0 +1,29 @@
+<footer class="site-footer">
+  <div class="page-shell">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" routerLink="/" aria-label="Bagora, accueil">
+          <span class="brand__symbol" aria-hidden="true">B</span>
+          <span class="brand__word">bagora<span>.</span></span>
+        </a>
+        <p>Des sacs choisis avec soin, pensés pour vous suivre partout.</p>
+      </div>
+      <div class="footer-column">
+        <h2>Découvrir</h2>
+        <a routerLink="/boutique">Tous les sacs</a>
+        <a [routerLink]="['/boutique']" [queryParams]="{ categorie: 'Sacs à main' }">Sacs à main</a>
+        <a [routerLink]="['/boutique']" [queryParams]="{ categorie: 'Sacs à dos' }">Sacs à dos</a>
+        <a [routerLink]="['/boutique']" [queryParams]="{ categorie: 'Voyage' }">Voyage</a>
+      </div>
+      <div class="footer-note">
+        <span class="eyebrow">Le bon compagnon</span>
+        <p>Un sac pour chaque envie, chaque trajet, chaque histoire.</p>
+        <a class="text-link" routerLink="/boutique">Trouver le vôtre <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {{ year }} Bagora. Tous droits réservés.</span>
+      <span>Imaginé pour les chemins du quotidien.</span>
+    </div>
+  </div>
+</footer>
