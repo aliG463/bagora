@@ -31,11 +31,18 @@
       <button
         class="product-card__add"
         type="button"
-        [attr.aria-label]="'Ajouter ' + product().name + ' au panier'"
+        [attr.aria-label]="addedToCart() ? product().name + ' ajouté au panier' : 'Ajouter ' + product().name + ' au panier'"
         (click)="addToCart()"
       >
-        <span aria-hidden="true">+</span>
+        @if (addedToCart()) {
+          <span aria-hidden="true">✓</span>
+        } @else {
+          <span aria-hidden="true">+</span>
+        }
       </button>
     </div>
+    @if (addedToCart()) {
+      <p class="product-card__added" role="status">{{ product().name }} a bien été ajouté au panier.</p>
+    }
   </div>
 </article>

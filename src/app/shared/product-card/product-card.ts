@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
 import { CurrencyPipe, NgOptimizedImage } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { CartService } from '../../core/services/cart.service';
@@ -14,8 +14,10 @@ import { Product } from '../../core/models/product.model';
 export class ProductCard {
   readonly product = input.required<Product>();
   private readonly cart = inject(CartService);
+  protected readonly addedToCart = signal(false);
 
   addToCart(): void {
     this.cart.add(this.product());
+    this.addedToCart.set(true);
   }
 }
