@@ -44,10 +44,23 @@
           Sacs
         </button>
         <div id="category-navigation" class="nav-dropdown__menu" [class.nav-dropdown__menu--open]="categoryMenuOpen()">
-          <a [routerLink]="['/boutique']" [queryParams]="{ categorie: 'Sacs à main' }" (click)="closeMenu()">Sacs à main</a>
-          <a [routerLink]="['/boutique']" [queryParams]="{ categorie: 'Sacs à dos' }" (click)="closeMenu()">Sacs à dos</a>
-          <a [routerLink]="['/boutique']" [queryParams]="{ categorie: 'Voyage' }" (click)="closeMenu()">Voyage</a>
-          <a [routerLink]="['/boutique']" [queryParams]="{ categorie: 'Accessoires' }" (click)="closeMenu()">Accessoires</a>
+          @for (category of categories; track category.name) {
+            <a
+              class="nav-category-card"
+              [routerLink]="['/boutique']"
+              [queryParams]="{ categorie: category.name }"
+              (click)="closeMenu()"
+            >
+              <img
+                [ngSrc]="category.image"
+                [alt]="category.imageAlt"
+                width="600"
+                height="600"
+                sizes="(max-width: 780px) 42vw, 22vw"
+              >
+              <span>{{ category.name }}</span>
+            </a>
+          }
         </div>
       </div>
       <a routerLink="/about" routerLinkActive="is-active" (click)="closeMenu()">About</a>
