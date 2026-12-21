@@ -12,6 +12,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/shop/shop').then((module) => module.Shop)
   },
   {
+    path: 'about',
+    title: 'About — Bagora',
+    loadComponent: () => import('./pages/about/about').then((module) => module.About)
+  },
+  {
     path: 'produit/:id',
     title: 'Détail du produit — Bagora',
     loadComponent: () =>

@@ -1,0 +1,33 @@
+:host {
+  display: block;
+}
+
+.about-page {
+  max-width: 52rem;
+  padding-block: clamp(4rem, 10vw, 8rem);
+}
+
+.about-page h1 {
+  margin: 0.75rem 0 1.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 6vw, 4.5rem);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+}
+
+.about-page p {
+  max-width: 42rem;
+  color: #62655e;
+  line-height: 1.75;
+}
+
+.about-page__intro {
+  color: var(--color-ink) !important;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  line-height: 1.4 !important;
+}
+
+.about-page .button {
+  margin-top: 1rem;
+}

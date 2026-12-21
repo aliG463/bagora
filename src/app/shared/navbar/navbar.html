@@ -26,25 +26,60 @@
       aria-label="Navigation principale"
     >
       <a routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">Accueil</a>
-      <a routerLink="/boutique" routerLinkActive="is-active" (click)="closeMenu()">La boutique</a>
-      <a class="site-nav__category" [routerLink]="['/boutique']" [queryParams]="{ categorie: 'Sacs à main' }" (click)="closeMenu()">Sacs à main</a>
-      <a class="site-nav__category" [routerLink]="['/boutique']" [queryParams]="{ categorie: 'Voyage' }" (click)="closeMenu()">Voyage</a>
+      <a routerLink="/boutique" routerLinkActive="is-active" (click)="closeMenu()">Nouveauté</a>
+      <div
+        class="nav-dropdown"
+        [class.nav-dropdown--open]="categoryMenuOpen()"
+        (mouseenter)="openCategoryMenu()"
+        (mouseleave)="closeCategoryMenu()"
+        (focusin)="openCategoryMenu()"
+        (focusout)="closeCategoryMenuOnFocusOut($event)"
+      >
+        <button
+          class="nav-dropdown__trigger"
+          type="button"
+          aria-controls="category-navigation"
+          [attr.aria-expanded]="categoryMenuOpen()"
+        >
+          Sacs
+        </button>
+        <div id="category-navigation" class="nav-dropdown__menu" [class.nav-dropdown__menu--open]="categoryMenuOpen()">
+          <a [routerLink]="['/boutique']" [queryParams]="{ categorie: 'Sacs à main' }" (click)="closeMenu()">Sacs à main</a>
+          <a [routerLink]="['/boutique']" [queryParams]="{ categorie: 'Sacs à dos' }" (click)="closeMenu()">Sacs à dos</a>
+          <a [routerLink]="['/boutique']" [queryParams]="{ categorie: 'Voyage' }" (click)="closeMenu()">Voyage</a>
+          <a [routerLink]="['/boutique']" [queryParams]="{ categorie: 'Accessoires' }" (click)="closeMenu()">Accessoires</a>
+        </div>
+      </div>
+      <a routerLink="/about" routerLinkActive="is-active" (click)="closeMenu()">About</a>
     </nav>
 
-    <a
-      class="cart-link"
-      routerLink="/panier"
-      [attr.aria-label]="'Panier, ' + cartCount() + (cartCount() === 1 ? ' article' : ' articles')"
-      (click)="closeMenu()"
-    >
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
-        <path d="M5 8h14l1 12H4L5 8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-        <path d="M9 9V6a3 3 0 0 1 6 0v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-      </svg>
-      <span>Panier</span>
-      @if (cartCount() > 0) {
-        <span class="cart-link__count" aria-hidden="true">{{ cartCount() }}</span>
-      }
-    </a>
+    <div class="header-actions" role="group" aria-label="Actions">
+      <a class="icon-link" routerLink="/boutique" aria-label="Rechercher dans la boutique" (click)="closeMenu()">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+          <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.5"/>
+          <path d="m16 16 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </a>
+      <button class="icon-link" type="button" aria-label="Authentification bientôt disponible" title="Authentification bientôt disponible" disabled>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="8" r="3.25" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M5.5 20a6.5 6.5 0 0 1 13 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <a
+        class="icon-link cart-link"
+        routerLink="/panier"
+        [attr.aria-label]="'Panier, ' + cartCount() + (cartCount() === 1 ? ' article' : ' articles')"
+        (click)="closeMenu()"
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+          <path d="M5 8h14l1 12H4L5 8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M9 9V6a3 3 0 0 1 6 0v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        @if (cartCount() > 0) {
+          <span class="cart-link__count" aria-hidden="true">{{ cartCount() }}</span>
+        }
+      </a>
+    </div>
   </div>
 </header>
