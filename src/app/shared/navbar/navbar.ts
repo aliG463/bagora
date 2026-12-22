@@ -35,14 +35,14 @@ export class Navbar {
     {
       name: 'Voyage',
       image:
-        'https://images.unsplash.com/photo-1473186505569-9c61870c11f9?auto=format&fit=crop&w=800&h=800&q=85',
-      imageAlt: 'Sac de voyage prêt pour une escapade'
+        'https://images.pexels.com/photos/9391902/pexels-photo-9391902.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&fit=crop',
+      imageAlt: 'Sac de voyage noir avec des sangles orange'
     },
     {
       name: 'Accessoires',
       image:
-        'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&h=800&q=85&sat=-60',
-      imageAlt: 'Pochette minimaliste de la collection Bagora'
+        'https://images.pexels.com/photos/7952556/pexels-photo-7952556.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&fit=crop',
+      imageAlt: 'Portefeuilles et porte-cartes en cuir'
     }
   ];
 

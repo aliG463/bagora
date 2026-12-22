@@ -37,11 +37,11 @@ export const PRODUCTS: Product[] = [
     name: 'Soleil — Sac week-end',
     category: 'Voyage',
     price: 98,
-    image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&h=1050&q=85&sat=-35',
-    imageAlt: 'Sac de voyage spacieux prêt pour une escapade',
+    image: 'https://images.pexels.com/photos/6773814/pexels-photo-6773814.jpeg?auto=compress&cs=tinysrgb&w=900&h=1050&fit=crop',
+    imageAlt: 'Sac week-end noir avec des anses écrues posé sur un canapé clair',
     description:
       'Le compagnon idéal des départs improvisés. Son grand compartiment et sa poche extérieure gardent vos essentiels bien organisés.',
-    color: 'Sable',
+    color: 'Noir et écru',
     rating: 4.7,
     reviewCount: 22,
     featured: true
@@ -51,8 +51,8 @@ export const PRODUCTS: Product[] = [
     name: 'Lune — Mini sac bandoulière',
     category: 'Sacs à main',
     price: 62,
-    image: 'https://images.unsplash.com/photo-1565026057447-bc90a3dceb87?auto=format&fit=crop&w=900&h=1050&q=85',
-    imageAlt: 'Petit sac à main compact pour sortir en ville',
+    image: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&h=1050&q=85',
+    imageAlt: 'Sac à main tressé couleur corail avec bandoulière',
     description:
       'Petit format, grandes journées. Lune se porte près de soi et libère les mains grâce à sa bandoulière ajustable.',
     color: 'Noir',
@@ -78,8 +78,8 @@ export const PRODUCTS: Product[] = [
     name: 'Escale — Sac de voyage',
     category: 'Voyage',
     price: 115,
-    image: 'https://images.unsplash.com/photo-1473186505569-9c61870c11f9?auto=format&fit=crop&w=900&h=1050&q=85',
-    imageAlt: 'Sac de voyage posé dans un décor de départ en escapade',
+    image: 'https://images.pexels.com/photos/9391902/pexels-photo-9391902.jpeg?auto=compress&cs=tinysrgb&w=900&h=1050&fit=crop',
+    imageAlt: 'Sac de voyage noir avec des sangles orange posé sur une table',
     description:
       'Un sac spacieux et léger pour partir l’esprit libre. Les poignées renforcées et la bandoulière amovible s’adaptent à votre voyage.',
     color: 'Terracotta',
@@ -89,16 +89,29 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'pochette-iris',
-    name: 'Iris — Pochette essentielle',
+    name: 'Iris — Portefeuille compact',
     category: 'Accessoires',
     price: 35,
-    image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&h=1050&q=85&sat=-60',
-    imageAlt: 'Pochette minimaliste assortie à la collection Bagora',
+    image: 'https://images.pexels.com/photos/7952556/pexels-photo-7952556.jpeg?auto=compress&cs=tinysrgb&w=900&h=1050&fit=crop',
+    imageAlt: 'Portefeuilles et porte-cartes en cuir présentés en studio',
     description:
-      'La petite pochette qui met de l’ordre dans votre sac. Une doublure douce et une fermeture zippée protègent vos petits essentiels.',
+      'Un format compact pour garder cartes et essentiels bien rangés. Sa finition en cuir accompagne facilement vos déplacements.',
     color: 'Taupe',
     rating: 4.7,
     reviewCount: 14
+  },
+  {
+    id: 'porte-cartes-solis',
+    name: 'Solis — Porte-cartes en cuir',
+    category: 'Accessoires',
+    price: 29,
+    image: 'https://images.pexels.com/photos/6444094/pexels-photo-6444094.jpeg?auto=compress&cs=tinysrgb&w=900&h=1050&fit=crop',
+    imageAlt: 'Porte-cartes compacts en cuir présentés sur des socles blancs',
+    description:
+      'Le porte-cartes essentiel, pensé pour emporter vos cartes sans encombrer votre sac.',
+    color: 'Multicolore',
+    rating: 4.6,
+    reviewCount: 11
   },
   {
     id: 'cabas-marin',
