@@ -43,7 +43,12 @@
         >
           Sacs
         </button>
-        <div id="category-navigation" class="nav-dropdown__menu" [class.nav-dropdown__menu--open]="categoryMenuOpen()">
+        <div
+          id="category-navigation"
+          class="nav-dropdown__menu"
+          [class.nav-dropdown__menu--open]="categoryMenuOpen()"
+          (mouseenter)="openCategoryMenu()"
+        >
           @for (category of categories; track category.name) {
             <a
               class="nav-category-card"
